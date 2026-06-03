@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Web Educativo - Mentes Brillantes</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="branding">
+      <div class="logo" aria-label="Logo Maria de los Ángeles Mentes Brillantes">
+        <span>María de los Ángeles</span>
+        <small>Bright Minds Innovating in Education</small>
+      </div>
+      <div class="school-name" id="schoolName">Colegio Mentes Brillantes</div>
+      <div class="user-greeting">Hola, María de los Ángeles Vilca</div>
+    </div>
+    <button id="navToggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar modo">🌙</button>
+    <nav class="main-nav" aria-label="Menú principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#faq">FAQ</a>
+      <div class="role-menu" aria-label="Navegación de roles">
+        <span>Roles</span>
+        <button type="button" class="role-nav-btn" data-role="directivo">🎓 Directivos</button>
+        <button type="button" class="role-nav-btn" data-role="docente">👩‍🏫 Profesores</button>
+        <button type="button" class="role-nav-btn" data-role="estudiante">🎒 Estudiantes</button>
+        <button type="button" class="role-nav-btn" data-role="padre">👪 Padres</button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section id="inicio" class="hero section">
+      <div class="hero-content">
+        <p class="eyebrow">Bienvenida a la página</p>
+        <p class="hero-welcome">Explora talleres en línea y recursos para toda la comunidad educativa con acceso grabado y disponible cuando lo necesites.</p>
+        <h1>Proyecto Web Educativo</h1>
+        <p>Un sitio diseñado para directivos, estudiantes y familias con talleres innovadores, experiencias multimedia y gestión escolar eficiente.</p>
+        <div class="hero-buttons">
+          <button id="toggleDetailsBtn">Mostrar / Ocultar Talleres</button>
+          <button id="changeSchoolNameBtn">Cambiar nombre del colegio</button>
+        </div>
+        <div class="role-filters" aria-label="Filtrar por rol">
+          <button class="filter-btn" data-role="all">🌐 Todos</button>
+          <button class="filter-btn" data-role="directivo">🎓 Directivos / Coordinadores</button>
+          <button class="filter-btn" data-role="docente">👩‍🏫 Profesores</button>
+          <button class="filter-btn" data-role="estudiante">🎒 Estudiantes</button>
+          <button class="filter-btn" data-role="padre">👪 Padres de familia</button>
+        </div>
+        <div class="quick-links" aria-label="Accesos rápidos">
+          <a href="#horarios">Horarios</a>
+          <a href="#englishLab">English Lab</a>
+          <a href="#panelAIP">Panel AIP</a>
+          <a href="#certificado">Certificado</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="Estudiantes colaborando en un taller educativo" />
+      </div>
+    </section>
+
+    <section class="section section--intro">
+      <h2>Objetivo del sitio</h2>
+      <p>Ofrecer un prototipo educativo completo con estructura HTML5, estilos CSS3, interactividad JavaScript y recursos multimedia accesibles desde cualquier dispositivo.</p>
+      <div class="grid-3 grid-4 role-cards">
+        <article class="role-card" data-role="directivo">
+          <div class="role-card-icon">🎓</div>
+          <h3>Directivos</h3>
+          <p>Espacio para roles de gestión escolar, coordinación pedagógica y planificación institucional.</p>
+        </article>
+        <article class="role-card" data-role="docente">
+          <div class="role-card-icon">👩‍🏫</div>
+          <h3>Profesores</h3>
+          <p>Capacitación para docentes, acceso a cursos y recursos de enseñanza innovadora.</p>
+          <button type="button" class="role-action-btn" data-role="docente">Ver taller docente</button>
+        </article>
+        <article class="role-card" data-role="estudiante">
+          <div class="role-card-icon">🎒</div>
+          <h3>Estudiantes</h3>
+          <p>Información sobre talleres, acceso a cursos y servicios escolares para su aprendizaje.</p>
+          <button type="button" class="role-action-btn" data-role="estudiante">Ver taller estudiantil</button>
+        </article>
+        <article class="role-card" data-role="padre">
+          <div class="role-card-icon">👪</div>
+          <h3>Padres de familia</h3>
+          <p>Participación en reuniones, festividades y actividades de apoyo familiar en el colegio.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section role-workshops" id="roleWorkshops">
+      <h2>Talleres interactivos por rol</h2>
+      <p>Selecciona Directivos, Estudiantes o Padres para ver los talleres que pueden realizar con acceso interactivo y el English Innovation Lab.</p>
+      <div class="role-workshop-panels">
+        <article class="role-workshop-panel" data-role="directivo">
+          <h3>Directivos</h3>
+          <ul>
+            <li>Dashboard de seguimiento institucional y análisis de resultados.</li>
+            <li>AIP Leadership &amp; Analytics para decisiones estratégicas.</li>
+            <li>Gestión de proyectos pedagógicos con tableros de tareas.</li>
+            <li>Monitoreo de resultados por aula y estudiantes.</li>
+          </ul>
+          <p>Interactúa con paneles, revisa datos de avance y planifica mejoras con indicadores clave.</p>
+        </article>
+        <article class="role-workshop-panel" data-role="docente">
+          <h3>Docentes</h3>
+          <ul>
+            <li>English Innovation Lab con diseño pedagógico AIP.</li>
+            <li>Talleres de aprendizaje activo y evaluación formativa.</li>
+            <li>Uso de recursos digitales y música para motivar las clases.</li>
+            <li>Guias para pausas activas, juegos y actividades colaborativas.</li>
+          </ul>
+          <p>Diseña clases que integren las 4 habilidades del inglés con herramientas interactivas.</p>
+        </article>
+        <article class="role-workshop-panel" data-role="estudiante">
+          <h3>Estudiantes</h3>
+          <ul>
+            <li>English Innovation Lab: Listening, Speaking, Reading y Writing integrados.</li>
+            <li>Music &amp; Games Lab para aprender inglés con ritmo y movimiento.</li>
+            <li>Writing Workshop para redactar textos académicos y creativos.</li>
+            <li>Reading Hub con lectura interactiva y vocabulario en contexto.</li>
+          </ul>
+          <p>Participa en el laboratorio con actividades activas, pausas de movimiento y ejercicios de pronunciación.</p>
+          <div class="students-table-wrapper">
+            <table class="students-table role-table">
+              <thead>
+                <tr><th>Alumno</th><th>Estado</th><th>Promedio</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Juan Pérez</td><td>Sincronizado</td><td>94%</td></tr>
+                <tr><td>Sofía Mamani</td><td>Pend: 2</td><td>91%</td></tr>
+                <tr><td>Carlos Condori</td><td>Sincronizado</td><td>87%</td></tr>
+                <tr><td>Mateo Quispe</td><td>Sincronizado</td><td>79%</td></tr>
+                <tr><td>Lucía Begazo</td><td>Pend: 1</td><td>82%</td></tr>
+                <tr><td>Diego Huamán</td><td>Sincronizado</td><td>85%</td></tr>
+                <tr><td>Camila Flores</td><td>Pend: 2</td><td>80%</td></tr>
+                <tr><td>Valentina Cáceres</td><td>Pend: 1</td><td>88%</td></tr>
+                <tr><td>Samuel Pacheco</td><td>Pend: 1</td><td>85%</td></tr>
+                <tr><td>Valeria Arispe</td><td>Pend: 1</td><td>87%</td></tr>
+              </tbody>
+            </table>
+            <p class="role-table-note">Listado de muestra de estudiantes vigilados en el Innovation Lab. Total de matrícula: 30 alumnos.</p>
+          </div>
+        </article>
+        <article class="role-workshop-panel" data-role="padre">
+          <h3>Padres de familia</h3>
+          <ul>
+            <li>Family English Boost: actividades de inglés con música y juegos.</li>
+            <li>Sesiones de acompañamiento para apoyar el estudio en casa.</li>
+            <li>Pausas activas y dinámicas familiares para reforzar la comunicación.</li>
+            <li>Guía de lectura y escritura para tareas escolares.</li>
+          </ul>
+          <p>Descubre cómo acompañar el aprendizaje con herramientas sencillas y ejercicios lúdicos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section schedule" id="horarios">
+      <h2>Horarios de talleres online grabados</h2>
+      <p>Todos los talleres están disponibles en línea y grabados, para que puedas acceder desde cualquier workspace y revisar los contenidos cuando quieras.</p>
+      <div class="schedule-grid">
+        <article class="schedule-card">
+          <h3>Directivos y docentes</h3>
+          <ul>
+            <li>Lunes a viernes: 6:00 - 7:30 PM</li>
+            <li>Fines de semana: 8:00 - 9:30 AM</li>
+            <li>Tardes: 6:00 - 7:30 PM</li>
+          </ul>
+          <p>Accede a los talleres desde tu espacio de trabajo digital, con grabaciones disponibles para ver y revisar en cualquier momento.</p>
+        </article>
+        <article class="schedule-card">
+          <h3>Estudiantes</h3>
+          <ul>
+            <li>Lunes a viernes: 6:00 - 7:30 PM</li>
+            <li>Fines de semana: 8:00 - 9:30 AM</li>
+            <li>Tardes: 6:00 - 7:30 PM</li>
+          </ul>
+          <p>Participa desde casa o desde el colegio, con materiales grabados y actividades para revisar a tu ritmo.</p>
+        </article>
+        <article class="schedule-card">
+          <h3>Padres de familia</h3>
+          <ul>
+            <li>Lunes a viernes: 6:00 - 7:30 PM</li>
+            <li>Fines de semana: 8:00 - 9:30 AM</li>
+            <li>Tardes: 6:00 - 7:30 PM</li>
+          </ul>
+          <p>Acompaña el proceso educativo con talleres grabados que puedes ver cuando mejor te convenga.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section role-examples" id="roleExamples">
+      <h2>Ejemplos de talleres para Docentes y Estudiantes</h2>
+      <div class="role-example-grid">
+        <article class="role-example-panel" data-role="docente">
+          <h3>Docentes</h3>
+          <p><strong>Taller:</strong> Diseño de clases activas con TIC.</p>
+          <ul>
+            <li>Actividad 1: Microlección interactiva con tabletas.</li>
+            <li>Actividad 2: Creación de rúbricas colaborativas.</li>
+            <li>Actividad 3: Simulación de aula invertida y retroalimentación instantánea.</li>
+          </ul>
+          <button type="button" class="role-action-btn" data-role="docente">Abrir docentes</button>
+        </article>
+        <article class="role-example-panel" data-role="estudiante">
+          <h3>Estudiantes</h3>
+          <p><strong>Taller:</strong> Escape room matemático y video-reportaje.</p>
+          <ul>
+            <li>Actividad 1: Resolver retos en equipo usando lógica y herramientas digitales.</li>
+            <li>Actividad 2: Grabación de un mini-reportaje sobre ciencia en el colegio.</li>
+            <li>Actividad 3: Presentación creativa con mapas mentales y debate.</li>
+          </ul>
+          <button type="button" class="role-action-btn" data-role="estudiante">Abrir estudiantes</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section english-feature" id="englishLab">
+      <h2>English Innovation Lab 2026</h2>
+      <p>Prototipo pedagógico interactivo para el Aula de Innovación Pedagógica (AIP). Practica las 4 habilidades del inglés de forma integrada, con tecnología offline-first diseñada para superar la conectividad inestable en Arequipa.</p>
+      <div class="english-grid">
+        <article class="english-card">
+          <h3>Student Profile</h3>
+          <p><strong>Estudiante:</strong> Juan Pérez</p>
+          <p><strong>Institución:</strong> IE. Independencia</p>
+          <p><strong>Grado/Sec:</strong> 5° A</p>
+          <p><strong>Conexión:</strong> En Línea</p>
+          <p><strong>Estado:</strong> 0 pendientes / sincronizar</p>
+        </article>
+        <article class="english-card">
+          <h3>Lab Modules</h3>
+          <ul>
+            <li>Innovation Lab</li>
+            <li>Estrategia AIP 2026</li>
+            <li>Dashboard</li>
+            <li>Listening Lab</li>
+            <li>Speaking Lab</li>
+            <li>Reading Hub</li>
+            <li>Writing Workshop</li>
+            <li>Panel Docente</li>
+          </ul>
+        </article>
+        <article class="english-card">
+          <h3>AIP Experience</h3>
+          <p>IE. Independencia · Arequipa, AIP Aula 3 · Modo Oscuro.</p>
+          <p>La propuesta integra música, juegos, pausas activas y actividades en inglés para reforzar Listening, Speaking, Reading y Writing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dashboard-panel" id="panelAIP">
+      <h2>Panel Docente AIP</h2>
+      <p>Control y monitoreo de 30 estudiantes. Recopila actividades guardadas en caché local sin necesidad de internet.</p>
+      <div class="dashboard-grid">
+        <article class="dashboard-card">
+          <h3>Estatus de conectividad</h3>
+          <p>En situaciones sin internet, el docente usa Intranet o memorias USB para sincronizar avances.</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Matrícula AIP</h3>
+          <p>30 alumnos · Sincronizados: 17 · Pendientes en Red: 13</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Acciones rápidas</h3>
+          <p>Sube JSON del estudiante, descarga el consolidado para Google Sheets y simula nuevas respuestas.</p>
+        </article>
+      </div>
+      <div class="dashboard-actions">
+        <button id="uploadJsonBtn" class="filter-btn">Subir JSON del Estudiante</button>
+        <button id="downloadReportBtn" class="filter-btn">Descargar Consolidado para Google Sheets</button>
+        <button id="simulateResponsesBtn" class="filter-btn">Simular Nuevas Respuestas</button>
+      </div>
+      <div class="students-table-wrapper">
+        <table class="students-table">
+          <thead>
+            <tr><th>Alumno</th><th>Estado</th><th>Promedio</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sofía Mamani (SM)</td><td>Pend: 2</td><td>91%</td></tr>
+            <tr><td>Carlos Condori (CC)</td><td>Sincronizado</td><td>87%</td></tr>
+            <tr><td>Mateo Quispe (MQ)</td><td>Sincronizado</td><td>79%</td></tr>
+            <tr><td>Lucía Begazo (LB)</td><td>Pend: 1</td><td>82%</td></tr>
+            <tr><td>Diego Huamán (DH)</td><td>Sincronizado</td><td>85%</td></tr>
+            <tr><td>Camila Flores (CF)</td><td>Pend: 2</td><td>80%</td></tr>
+            <tr><td>Santiago Apaza (SA)</td><td>Sincronizado</td><td>91%</td></tr>
+            <tr><td>Valentina Cáceres (VC)</td><td>Pend: 1</td><td>88%</td></tr>
+            <tr><td>Sebastián Pinto (SP)</td><td>Sincronizado</td><td>83%</td></tr>
+            <tr><td>Isabella Málaga (IM)</td><td>Sincronizado</td><td>87%</td></tr>
+            <tr><td>Alejandro Delgado (AD)</td><td>Sincronizado</td><td>82%</td></tr>
+            <tr><td>Mariana Talavera (MT)</td><td>Sincronizado</td><td>81%</td></tr>
+            <tr><td>Joaquín Valdivia (JV)</td><td>Pend: 1</td><td>76%</td></tr>
+            <tr><td>Andrea Guillén (AG)</td><td>Pend: 2</td><td>76%</td></tr>
+            <tr><td>Nicolás Zegarra (NZ)</td><td>Pend: 2</td><td>94%</td></tr>
+            <tr><td>Gabriela Portilla (GP)</td><td>Sincronizado</td><td>91%</td></tr>
+            <tr><td>Daniel Vizcarra (DV)</td><td>Pend: 3</td><td>80%</td></tr>
+            <tr><td>Flavia Medina (FM)</td><td>Sincronizado</td><td>83%</td></tr>
+            <tr><td>Matías Bedregal (MB)</td><td>Sincronizado</td><td>75%</td></tr>
+            <tr><td>Valeria Arispe (VA)</td><td>Pend: 1</td><td>87%</td></tr>
+            <tr><td>Felipe Miranda (FM)</td><td>Sincronizado</td><td>72%</td></tr>
+            <tr><td>Daniela Ballón (DB)</td><td>Pend: 2</td><td>74%</td></tr>
+            <tr><td>Emilio Zevallos (EZ)</td><td>Sincronizado</td><td>100%</td></tr>
+            <tr><td>Camila Corrales (CC)</td><td>Sincronizado</td><td>78%</td></tr>
+            <tr><td>Samuel Pacheco (SP)</td><td>Pend: 1</td><td>85%</td></tr>
+            <tr><td>Adriana Núñez (AN)</td><td>Pend: 1</td><td>93%</td></tr>
+            <tr><td>Lucas Gámez (LG)</td><td>Sincronizado</td><td>92%</td></tr>
+            <tr><td>Paula Revilla (PR)</td><td>Sincronizado</td><td>90%</td></tr>
+            <tr><td>Rodrigo Benavente (RB)</td><td>Pend: 1</td><td>91%</td></tr>
+            <tr><td>Juan Pérez (JP)</td><td>Sincronizado</td><td>94%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="recursos" class="section resources">
+      <h2>Recursos y talleres destacados</h2>
+      <div id="workshops" class="accordion">
+        <article class="accordion-item" data-role="directivo">
+          <button class="accordion-toggle">Equipo Directivo y Coordinación Pedagógica</button>
+          <div class="accordion-panel">
+            <p><strong>Espacio:</strong> Sala de reuniones / Aula de Innovación Pedagógica (AIP).</p>
+            <p><strong>Taller:</strong> "Gestión Escolar Ágil y Liderazgo Distribuido"</p>
+            <p><strong>¿De qué trata?:</strong> Capacitación en el uso de tableros de gestión (Trello/Notion) para monitorear el avance del currículo, optimizar reuniones docentes y delegar mediante proyectos interdisciplinarios.</p>
+            <button class="register-btn" data-workshop="Gestión Escolar Ágil" data-role="directivo">Inscribirse</button>
+          </div>
+        </article>
+
+        <article class="accordion-item" data-role="directivo">
+          <button class="accordion-toggle">Área de Tutoría y Orientación Educativa (TOE) y Psicología</button>
+          <div class="accordion-panel">
+            <p><strong>Espacio:</strong> Departamento de Psicología / Áreas verdes o patios.</p>
+            <p><strong>Taller:</strong> "Primeros Auxilios Psicológicos y Gestión de Crisis en la Adolescencia"</p>
+            <p><strong>¿De qué trata?:</strong> Estrategias prácticas para abordar ansiedad escolar, ciberbullying y desmotivación; incluye diseño de "Zonas de Calma" y dinámicas de mindfulness rápido.</p>
+            <button class="register-btn" data-workshop="Primeros Auxilios Psicológicos" data-role="directivo">Inscribirse</button>
+          </div>
+        </article>
+
+        <article class="accordion-item" data-role="directivo">
+          <button class="accordion-toggle">Secretaría y Personal Administrativo</button>
+          <div class="accordion-panel">
+            <p><strong>Espacio:</strong> Oficinas de secretaría / Recepción.</p>
+            <p><strong>Taller:</strong> "Atención al Usuario con Enfoque Empático y Automatización de Procesos"</p>
+            <p><strong>¿De qué trata?:</strong> Habilidades blandas y herramientas digitales para agilizar matrículas, constancias y documentación en la nube.</p>
+            <button class="register-btn" data-workshop="Atención al Usuario" data-role="directivo">Inscribirse</button>
+          </div>
+        </article>
+
+        <article class="accordion-item highlight" data-role="estudiante">
+          <button class="accordion-toggle">English Innovation Lab 2026</button>
+          <div class="accordion-panel">
+            <p><strong>Space:</strong> AIP Innovation Lab, Arequipa, IE. Independencia, Aula 3.</p>
+            <p><strong>Workshop:</strong> "English Innovation Lab • 4-Skills Integrated Experience"</p>
+            <p><strong>Why it matters:</strong> Practice Listening, Speaking, Reading and Writing in an integrated English environment with music, games and active breaks.</p>
+            <ul>
+              <li><strong>Listening Lab:</strong> Audio stories about Arequipa with interactive comprehension tasks.</li>
+              <li><strong>Speaking Lab:</strong> Shadowing, pronunciation practice and oral simulation with recorded feedback.</li>
+              <li><strong>Reading Hub:</strong> Analytical reading with vocabulary highlighting and note-taking.</li>
+              <li><strong>Writing Workshop:</strong> Structured drafts for letters, presentations and school reports.</li>
+            </ul>
+            <p><em>Active breaks every 20 minutes with music, games, Simon Says and Freeze Dance in English.</em></p>
+            <p><strong>For directors:</strong> Dashboard and Panel Docente monitor student progress and support offline syncing.</p>
+            <p><strong>For parents:</strong> Family English sessions with music, games and safe home support strategies.</p>
+            <button class="register-btn" data-workshop="English Innovation Lab" data-role="estudiante">Inscribirse</button>
+          </div>
+        </article>
+
+        <article class="accordion-item" data-role="estudiante">
+          <button class="accordion-toggle">Acceso a cursos y talleres estudiantiles</button>
+          <div class="accordion-panel">
+            <p><strong>Espacio:</strong> Aula multimedia y laboratorios de Ciencias.</p>
+            <p><strong>¿De qué trata?:</strong> Cursos de refuerzo de matemáticas, ciencias, inglés y tecnología con proyectos prácticos.</p>
+            <p><strong>Acceso:</strong> Estudiantes pueden participar en:</p>
+            <ul>
+              <li>Club de robótica y ciencia</li>
+              <li>Taller de creatividad digital y programación</li>
+              <li>Sesiones de lectura y café literario</li>
+              <li>Proyectos de investigación y feria escolar</li>
+            </ul>
+            <button class="register-btn" data-workshop="Cursos para Estudiantes" data-role="estudiante">Inscribirse</button>
+          </div>
+        </article>
+
+        <article class="accordion-item" data-role="docente">
+          <button class="accordion-toggle">Cursos y desarrollo profesional para profesores</button>
+          <div class="accordion-panel">
+            <p><strong>Espacio:</strong> Sala de formación docente / Biblioteca.</p>
+            <p><strong>¿De qué trata?:</strong> Talleres para mejorar estrategias pedagógicas, aprendizaje activo, evaluación formativa y uso de TIC.</p>
+            <p><strong>Temas disponibles:</strong></p>
+            <ul>
+              <li>Diseño de clases interactivas y aprendizaje por proyectos</li>
+              <li>Gestión del aula y atención a la diversidad</li>
+              <li>Uso de recursos digitales y plataformas educativas</li>
+            </ul>
+            <button class="register-btn" data-workshop="Desarrollo Docente" data-role="docente">Inscribirse</button>
+          </div>
+        </article>
+
+        <article class="accordion-item" data-role="padre">
+          <button class="accordion-toggle">Participación de padres de familia</button>
+          <div class="accordion-panel">
+            <p><strong>Espacio:</strong> Auditorio / Salón de usos múltiples.</p>
+            <p><strong>Actividades:</strong> Talleres familiares de inglés y acompañamiento educativo.</p>
+            <ul>
+              <li>English Family Workshop: música, juegos y roleplays sencillos.</li>
+              <li>Pausas activas: dinámicas con canciones y movimientos para toda la familia.</li>
+              <li>Guía para apoyar las 4 habilidades del inglés en casa.</li>
+            </ul>
+            <button class="register-btn" data-workshop="Participación de Padres" data-role="padre">Inscribirse</button>
+          </div>
+        </article>
+
+        <article class="accordion-item" data-role="padre">
+          <button class="accordion-toggle">Family English Boost</button>
+          <div class="accordion-panel">
+            <p><strong>Espacio:</strong> Sala de usos múltiples / En línea familiar.</p>
+            <p><strong>¿De qué trata?:</strong> Taller para padres con actividades en inglés, música, juegos familiares y apoyo para tareas de sus hijos.</p>
+            <ul>
+              <li>Listening con canciones y relatos cortos.</li>
+              <li>Speaking con roleplays familiares sencillos.</li>
+              <li>Reading como apoyo a tareas y proyectos.</li>
+              <li>Writing con mensajes y agendas semanales.</li>
+            </ul>
+            <button class="register-btn" data-workshop="Family English Boost" data-role="padre">Inscribirse</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-block services">
+        <div>
+          <h3>Servicios y optimización de espacios</h3>
+          <p>El colegio ofrece servicios completos y espacios bien organizados para apoyar el aprendizaje, la convivencia y la gestión institucional.</p>
+          <ul>
+            <li><strong>Laboratorios de Ciencias y Cómputo:</strong> centros STEM, robótica, investigación y programación.</li>
+            <li><strong>Biblioteca:</strong> zona de estudio, cafe literario y grabación de podcasts.</li>
+            <li><strong>Patios y losas deportivas:</strong> actividades físicas, arte urbano y eventos integradores.</li>
+            <li><strong>Cafetería y quiosco:</strong> punto de venta para proyectos EPT y entrega de productos saludables.</li>
+            <li><strong>Secretaría y atención:</strong> matrículas, certificados, comunicaciones y soporte digital.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Inscripción, pago y certificación</h3>
+          <p>Sigue el flujo para asegurar tu vacante y recibir certificado al completar 80% de asistencia.</p>
+          <pre class="qr-art">┌─────────────────────────┐
+│  ▀▄▀▄▀  ▄▄▄▄▄  ▀▄▀▄▀  │
+│  █  █   █▄▄▄█   █  █   │
+│  ▀▀▀▀   ▄▄▄▄▄   ▀▀▀▀   │
+│  ▄▄▄▄▄  █ ▄ █  ▄▄▄▄▄  │
+│  █▄▄▄█  ▀▀▀▀▀  █▄▄▄█  │
+└─────────────────────────┘
+     [ ESCANEAR AQUÍ ]
+(Acepta Yape, Plin y Banca Móvil)</pre>
+          <p class="muted">Nota: adjunta la captura del pago en el formulario de inscripción o preséntala en Secretaría.</p>
+        </div>
+      </div>
+
+      <div class="areas-section">
+        <h3>Áreas oficiales del colegio</h3>
+        <p>Para cada área encontrarás un taller para estudiantes y uno para docentes, con actividades didácticas y prácticas.</p>
+        <div class="areas-accordion">
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">1. Área DPCC - Desarrollo Personal, Ciudadanía y Cívica</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Jóvenes Líderes: El Tablero de la Democracia".</p>
+              <p>Debate y role-playing en el que los alumnos resuelven conflictos como representantes comunitarios.</p>
+              <p><strong>Para Docentes:</strong> "Estrategias de Mediación y Debate en el Aula".</p>
+              <p>Herramientas para moderar debates, escuchar activamente y evaluar pensamiento crítico.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">2. Área Ciencias Sociales</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Cazadores de la Historia: Podcasting del Pasado".</p>
+              <p>Investigar un hito histórico y transformarlo en un podcast estilo radioteatro.</p>
+              <p><strong>Para Docentes:</strong> "Herramientas Digitales y Georreferenciación para Clases de Historia".</p>
+              <p>Uso de Google Earth, líneas del tiempo y museos virtuales para hacer la historia inmersiva.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">3. Área EPT - Educación Para el Trabajo</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Mini-Shark Tank: Crea tu Start-up Escolar".</p>
+              <p>Metodología Design Thinking para diseñar prototipos, presupuesto y pitch final.</p>
+              <p><strong>Para Docentes:</strong> "Metodologías Ágiles (Scrum y Canvas) aplicadas a EPT".</p>
+              <p>Organizar proyectos escolares con tableros visuales y trabajo en equipo autónomo.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">4. Área Educación Física</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Ritmos Urbanos, Calistenia y Expresión Corporal".</p>
+              <p>Entrenamiento funcional con danzas modernas para salud mental y expresión corporal.</p>
+              <p><strong>Para Docentes:</strong> "Gamificación y Nuevas Tendencias en Educación Física".</p>
+              <p>Diseñar circuitos de entrenamiento con dinámicas de videojuegos y evaluación por puntos.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">5. Área Comunicación</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Booktokers y Storytelling: El Arte de Contar Historias".</p>
+              <p>Creación de videos cortos o microcuentos para fomentar lectura y escritura creativa.</p>
+              <p><strong>Para Docentes:</strong> "Inteligencia Artificial como Copiloto en la Comprensión Lectora".</p>
+              <p>Uso de herramientas IA para adaptar textos y generar rúbricas automáticas.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">6. Área Castellano como Segunda Lengua</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Teatro de Sombras y Tradición Oral".</p>
+              <p>Adaptar mitos de la comunidad al castellano mediante teatro de sombras y narración oral.</p>
+              <p><strong>Para Docentes:</strong> "Enfoque Intercultural y Fonética Lúdica".</p>
+              <p>Estrategias para enseñar castellano respetando raíces maternas con canciones y juegos.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">7. Área Inglés</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "English Gaming Club: Aprende Jugando".</p>
+              <p>Juegos de rol y mesa donde la única regla es negociar en inglés.</p>
+              <p><strong>Para Docentes:</strong> "Técnicas de Inmersión y Aprendizaje Basado en Tareas (TBLT)".</p>
+              <p>Estructurar clases para que los estudiantes hablen la mayor parte del tiempo.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">8. Área Matemática</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Math-Mind: Escape Rooms Matemáticos".</p>
+              <p>Resolver acertijos matemáticos en equipo para avanzar en una experiencia gamificada.</p>
+              <p><strong>Para Docentes:</strong> "Diseño de Escape Rooms Educativos y Geogebra Dinámico".</p>
+              <p>Crear experiencias donde la matemática sea actividad práctica y visual.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">9. Área Ciencia y Tecnología (CyT)</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "CSI Escolar: Ciencia Forense en el Laboratorio".</p>
+              <p>Resolver un caso ficticio con química, biología y física aplicando el método científico.</p>
+              <p><strong>Para Docentes:</strong> "Proyectos STEAM de Bajo Costo".</p>
+              <p>Implementar proyectos STEAM usando materiales reciclados y experimentos accesibles.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">10. Área Arte y Cultura</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Muralismo, Arte Urbano y Diseño Digital".</p>
+              <p>Diseño gráfico, letra y stencil para expresar ideas y crear murales escolares.</p>
+              <p><strong>Para Docentes:</strong> "El Arte como Herramienta de Soporte Socioemocional".</p>
+              <p>Usar arteterapia para ayudar a los estudiantes a gestionar estrés y emociones.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-role="all">
+            <button class="accordion-toggle">11. Área Educación Religiosa</button>
+            <div class="accordion-panel">
+              <p><strong>Para Estudiantes:</strong> "Líderes Solidarios: Proyectos de Impacto Social".</p>
+              <p>Diseñar campañas reales de ayuda comunitaria aplicando valores éticos.</p>
+              <p><strong>Para Docentes:</strong> "Aprendizaje-Servicio (ApS) en el Área de Religión".</p>
+              <p>Evaluar competencias integrando teoría con servicio social y valores vividos.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <h2>Testimonios y experiencias reales</h2>
+      <p>Historias de quienes ya participaron en los talleres y vivieron un cambio en su escuela.</p>
+      <div class="testimonials-grid">
+        <article>
+          <h4>“El taller ejecutivo transformó nuestras reuniones.”</h4>
+          <p>“Ahora coordinamos mejor los proyectos, hay más claridad en las tareas y el equipo directivo se siente más unido.”</p>
+          <small>– Coordinador pedagógico</small>
+        </article>
+        <article>
+          <h4>“Los estudiantes están motivados y participativos.”</h4>
+          <p>“El laboratorio de inglés y los Escape Rooms matemáticos trajeron dinamismo, trabajo en equipo y aprendizaje activo.”</p>
+          <small>– Profesora de matemática</small>
+        </article>
+        <article>
+          <h4>“La formación para padres fue muy práctica.”</h4>
+          <p>“Nos dio herramientas concretas para apoyar el estudio en casa, acompañar emociones y mejorar la comunicación familiar.”</p>
+          <small>– Madre de familia</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="section hierarchy">
+      <h2>Estructura jerárquica y áreas del colegio</h2>
+      <p>El organigrama del colegio muestra cómo se organizan los equipos directivos, pedagógicos, administrativos y de apoyo para ofrecer servicios integrales.</p>
+      <div class="hierarchy-grid">
+        <article>
+          <h3>Dirección</h3>
+          <p>Lidera la gestión institucional, define la visión y coordina las áreas de calidad educativa.</p>
+        </article>
+        <article>
+          <h3>Coordinación Pedagógica</h3>
+          <p>Organiza el currículo, apoya a los docentes, supervisa proyectos y facilita la mejora continua.</p>
+        </article>
+        <article>
+          <h3>Área Administrativa</h3>
+          <p>Secretaría, finanzas, atención al usuario y gestión de matrículas, certificados y comunicaciones.</p>
+        </article>
+        <article>
+          <h3>Docentes y Tutores</h3>
+          <p>Implementan los talleres, acompañan el aprendizaje y atienden el desarrollo académico y socioemocional.</p>
+        </article>
+        <article>
+          <h3>Departamentos de apoyo</h3>
+          <p>Tutoría, psicología, tecnología e innovación educativa ofrecen soporte para clima escolar y bienestar.</p>
+        </article>
+        <article>
+          <h3>Estudiantes y familias</h3>
+          <p>Participan en talleres, acompañamiento y actividades de convivencia, formando parte del proyecto educativo.</p>
+        </article>
+      </div>
+      <div class="org-details">
+        <h3>Áreas y servicios del colegio</h3>
+        <ul>
+          <li><strong>Laboratorios de Ciencias y Cómputo:</strong> espacio para experimentos, programación y proyectos STEM.</li>
+          <li><strong>Biblioteca / Café Literario:</strong> investigación, lectura, grabación de podcasts y aprendizaje colaborativo.</li>
+          <li><strong>Salas de tutoría y psicología:</strong> acompañamiento socioemocional y prevención de crisis.</li>
+          <li><strong>Auditorio y salas multiuso:</strong> reuniones de padres, festividades y talleres de formación.</li>
+          <li><strong>Cafetería / Quiosco:</strong> apoyo a proyectos de emprendimiento y alimentación saludable.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq-grid">
+        <article>
+          <h3>¿Cómo accedo a los talleres grabados?</h3>
+          <p>Los talleres están disponibles en línea. Solo necesitas ingresar al enlace de cada taller y revisar la grabación desde tu workspace.</p>
+        </article>
+        <article>
+          <h3>¿Puedo participar desde cualquier día?</h3>
+          <p>Sí, hay horarios de lunes a viernes por la tarde y fines de semana por la mañana, además de materiales grabados.</p>
+        </article>
+        <article>
+          <h3>¿Cómo obtengo el certificado?</h3>
+          <p>Completa el taller, usa el botón de finalizar en el banner de inscripción y luego descarga el certificado desde la sección de certificado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="section contact">
+      <h2>Contacto y registro</h2>
+      <div class="contact-actions">
+        <button id="generatePdfBtn">Generar PDF resumen</button>
+      </div>
+      <p>Usa este formulario para enviar tus consultas, recibir información de talleres y activar la inscripción escolar.</p>
+      <form id="contactForm" novalidate>
+        <label for="name">Nombre completo</label>
+        <input type="text" id="name" name="name" placeholder="María del Ángel" required />
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required />
+
+        <label for="role">Soy</label>
+        <select id="role" name="role" required>
+          <option value="">Selecciona un rol</option>
+          <option value="directivo">Directivo</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="padre">Padre de familia</option>
+          <option value="docente">Docente</option>
+        </select>
+
+        <label for="message">Mensaje</label>
+        <textarea id="message" name="message" rows="4" placeholder="Cuéntanos tu interés o duda" required></textarea>
+
+        <button type="submit">Enviar solicitud</button>
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </form>
+
+      <div class="slogan-thanks">
+        <h3>Más que un taller, una experiencia de crecimiento</h3>
+        <p>Gracias por ser parte de este proyecto educativo. Juntos impulsamos la innovación, el liderazgo y el aprendizaje desde el corazón del colegio.</p>
+      </div>
+
+      <div id="enrollBanner" aria-live="polite"></div>
+
+      <!-- Modal de confirmación -->
+      <div id="confirmModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-content">
+          <h3>Confirmar inscripción</h3>
+          <p id="modalSummary">Revisa los datos antes de confirmar tu inscripción.</p>
+          <div class="modal-actions">
+            <button id="modalConfirm" class="register-btn">Confirmar inscripción</button>
+            <button id="modalCancel" class="filter-btn">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <h3>Registro y pago</h3>
+│  ▀▄▀▄▀  ▄▄▄▄▄  ▀▄▀▄▀  │
+│  █  █   █▄▄▄█   █  █   │
+│  ▀▀▀▀   ▄▄▄▄▄   ▀▀▀▀   │
+│  ▄▄▄▄▄  █ ▄ █  ▄▄▄▄▄  │
+│  █▄▄▄█  ▀▀▀▀▀  █▄▄▄█  │
+└─────────────────────────┘
+     [ ESCANEAR AQUÍ ]
+(Acepta Yape, Plin y Banca Móvil)</pre>
+        <p>Escanea o haz clic en el código QR para abrir el formulario de inscripción y adjuntar el comprobante.</p>
+        <button id="qrCode" class="qr-art" aria-label="Código QR de pago y registro">
+      ┌─────────────────────────┐
+      │  ▀▄▀▄▀  ▄▄▄▄▄  ▀▄▀▄▀  │
+      │  █  █   █▄▄▄█   █  █   │
+      │  ▀▀▀▀   ▄▄▄▄▄   ▀▀▀▀   │
+      │  ▄▄▄▄▄  █ ▄ █  ▄▄▄▄▄  │
+      │  █▄▄▄█  ▀▀▀▀▀  █▄▄▄█  │
+      └─────────────────────────┘
+           [ ESCANEAR / CLIC AQUI ]
+      (Acepta Yape, Plin y Banca Móvil)
+        </button>
+      </div>
+    </section>
+
+    <section class="section certificate" id="certificado">
+      <h2>Modelo de certificado de finalización</h2>
+      <p>Al completar el taller recibirás un certificado como este.</p>
+      <div class="certificate-card">
+        <div class="certificate-header">
+          <span>Certificate of Completion</span>
+          <strong>English Innovation Lab 2026</strong>
+        </div>
+        <p class="certificate-body">This certifies that <strong>Juan Pérez</strong> from <strong>IE. Independencia</strong>, Grade <strong>5° A</strong> has successfully completed the English Innovation Lab 2026 and demonstrated mastery in Listening, Speaking, Reading and Writing with AIP strategies.</p>
+        <div class="certificate-details">
+          <div><strong>Date:</strong> 2026</div>
+          <div><strong>Mode:</strong> Online / Offline Sync</div>
+          <div><strong>Instructor:</strong> Panel Docente AIP</div>
+        </div>
+        <div class="certificate-signature">
+          <span>__________________________</span>
+          <small>Director AIP</small>
+        </div>
+        <div style="margin-top:1.25rem; text-align:center;">
+          <button id="downloadCertificateBtn" class="register-btn">Descargar certificado</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Volver arriba">↑</button>
+
+  <footer class="site-footer">
+    <p>Proyecto: Diseño Web – Actividad 02 | Docente: Dr. Jack Peralta Cáceres | Presentado por: María de los Ángeles Vilca Zeballos</p>
+    <p>Arequipa – Perú, 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
